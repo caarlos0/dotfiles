@@ -9,16 +9,18 @@ brew "alejandra"
 brew "asciinema"
 # Command-line interface for SQLite
 brew "sqlite"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # Language Server for Bash
 brew "bash-language-server"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Load/unload environment variables based on $PWD
 brew "direnv"
+# .NET Core
+brew "dotnet"
 # Run arbitrary commands when files change
 brew "entr"
 # Like neofetch, but much faster because written mostly in C
@@ -75,6 +77,8 @@ brew "tree-sitter"
 brew "neovim"
 # Port scanning utility for large networks
 brew "nmap"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
 # Command-line Git information tool
 brew "onefetch"
 # Fast, disk space efficient package manager
@@ -85,6 +89,8 @@ brew "prettier"
 brew "pstree"
 # Python Language Server for the Language Server Protocol
 brew "python-lsp-server"
+# Hardware-accelerated GPU terminal emulator powered by WebGPU
+brew "rio-terminal", link: false
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Rust toolchain installer
@@ -99,6 +105,8 @@ brew "stylua"
 brew "svu"
 # User interface to the TELNET protocol
 brew "telnet"
+# Terminal multiplexer
+brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Language Server Protocol implementation for TypeScript wrapping tsserver
@@ -133,6 +141,8 @@ cask "cleanshot"
 cask "copilot-cli@prerelease"
 cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Web browser
 cask "google-chrome"
 # Desktop automation application
@@ -155,15 +165,18 @@ cask "orbstack"
 cask "caarlos0/tap/prowl", trusted: true
 # Quick Look generator for Markdown files
 cask "qlmarkdown"
+# Hardware-accelerated GPU terminal emulator
+cask "rio"
 # Team communication and collaboration software
 cask "slack"
+# A tiny TUI that lists, filters and kills the processes running in every tmux pane.
+cask "caarlos0/tap/ttop", trusted: true
 # Connect to Windows
 cask "windows-app"
 mas "Azure VPN Client", id: 1553936137
 mas "Biblia", id: 0
 mas "Control Panel for Twitter", id: 1668516167
 mas "Control Panel for YouTube", id: 6478456678
-mas "episodeshelf", id: 0
 mas "HEIC Converter", id: 1294126402
 mas "HyperList", id: 0
 mas "Lungo", id: 1263070803
