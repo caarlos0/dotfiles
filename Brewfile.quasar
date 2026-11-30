@@ -89,8 +89,6 @@ brew "prettier"
 brew "pstree"
 # Python Language Server for the Language Server Protocol
 brew "python-lsp-server"
-# Hardware-accelerated GPU terminal emulator powered by WebGPU
-brew "rio-terminal", link: false
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Rust toolchain installer
@@ -105,8 +103,6 @@ brew "stylua"
 brew "svu"
 # User interface to the TELNET protocol
 brew "telnet"
-# Terminal multiplexer
-brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Language Server Protocol implementation for TypeScript wrapping tsserver
@@ -141,8 +137,6 @@ cask "cleanshot"
 cask "copilot-cli@prerelease"
 cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Web browser
 cask "google-chrome"
 # Desktop automation application
