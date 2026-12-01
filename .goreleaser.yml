@@ -11,7 +11,6 @@ dockers_v2:
       - "{{.Tag}}"
     extra_files:
       - setup
-      - agents
       - bin
       - copilot
       - direnv
@@ -23,7 +22,6 @@ dockers_v2:
       - hammerspoon
       - rex
       - nvim
-      - skills
       - ssh
 changelog:
   sort: asc
