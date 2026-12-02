@@ -31,11 +31,6 @@ avoid GNU-only/BSD-only flags.
 - `macos/set-dock.sh` — applies the host's Dock list and restarts only the Dock.
   Resolves app symlinks before writing Dock entries. Run it separately to
   update icons without applying other macOS defaults.
-- `macos/rex-settings.sh export|import` — saves or applies selected Rex app
-  preferences from `rex/settings.plist`. The plist's keys are the export
-  allowlist; never export the whole preference domain into the repository.
-  Import merges preferences and requires Rex to be closed. `setup` does not
-  apply app preferences.
 - `bin/` — personal scripts on `$PATH`. Keep portable.
 - `bin/bazel-cleanup` removes Bazel output bases with missing recorded
   workspaces across projects. It skips unknown workspaces and server PID files;
@@ -123,9 +118,8 @@ agent/skill, and local `gh` extension links removed during setup migrations.
   to the selected project's directory name after switching directories.
 - Rex is the only macOS terminal, used by the Hyper+J shortcut and Dock.
   `setup` links `rex/themes`; import the theme separately because custom theme
-  IDs are machine-local. `rex/settings.plist` preserves Berkeley Mono 12 and
-  selected appearance preferences, but no server addresses, permissions, or
-  session state. CLI client actions require Remote Control enabled in the app.
+  IDs are machine-local. `setup` does not apply app preferences. CLI client
+  actions require Remote Control enabled in the app.
 - Neovim updates are explicit: `task nvim` updates plugins, then installs missing
   configured Tree-sitter parsers and updates installed parsers in a fresh Neovim
   process, waiting for completion. The individual commands are
