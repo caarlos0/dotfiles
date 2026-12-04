@@ -16,6 +16,11 @@ tasks:
     cmds:
       - ./setup
 
+  check:
+    desc: Run repository lints and invariant tests
+    cmds:
+      - ./test/check.sh
+
   brew:
     desc: Update Homebrew and regenerate the machine's Brewfile
     preconditions:
