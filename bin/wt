@@ -675,7 +675,7 @@ else if test "$delete" = true
         fail "usage: wt <name> --delete"
     end
     remove_worktree $name
-else if test "$cleanup" = true -o "$name" = cleanup
+else if test "$cleanup" = true
     cleanup_worktrees
 else if test "$name" = .
     switch_to "$PWD"
