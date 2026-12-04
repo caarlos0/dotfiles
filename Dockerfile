@@ -7,7 +7,6 @@ RUN apk add -U \
   direnv \
   fd \
   fish \
-  fish-tools \
   fzf \
   git \
   hey \
