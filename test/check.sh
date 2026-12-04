@@ -84,26 +84,9 @@ check_copilot_config_ini() {
   pass "copilot/config.ini format"
 }
 
-check_rex_plist() {
-  plist=rex/settings.plist
-  if [ "$(uname -s)" = "Darwin" ]; then
-    plutil -lint "$plist" >/dev/null || fail "plutil -lint $plist"
-    json=$(plutil -convert json -o - "$plist")
-    font=$(printf '%s' "$json" | jq -r '.["Workspace.terminalFontName"]')
-    size=$(printf '%s' "$json" | jq -r '.["Workspace.terminalFontPointSize"]')
-    [ "$font" = "Berkeley Mono" ] || fail "$plist: expected Berkeley Mono font, got $font"
-    [ "$size" = "12" ] || fail "$plist: expected font size 12, got $size"
-    bad_keys=$(printf '%s' "$json" | jq -r 'keys[]' | grep -iE '(server|host|token|auth|grant|permission|session|windowState|windowFrame|windowBounds|NSWindow|customTheme)' || true)
-    [ -z "$bad_keys" ] || fail "$plist: forbidden keys present: $bad_keys"
-    uuids=$(printf '%s' "$json" | jq -r '.[] | strings' | grep -iE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' || true)
-    [ -z "$uuids" ] || fail "$plist: machine-local UUID value present: $uuids"
-  fi
-  pass "rex/settings.plist allowlist and font invariants"
-}
-
 check_invariants() {
   # setup must not run manual macOS scripts or Neovim plugin/parser updates
-  if grep -E '(set-defaults\.sh|rex-settings\.sh|vim\.pack\.update|TSInstallConfigured|TSUpdate|nvim-treesitter)' setup >/dev/null; then
+  if grep -E '(set-defaults\.sh|vim\.pack\.update|TSInstallConfigured|TSUpdate|nvim-treesitter)' setup >/dev/null; then
     fail "setup must not invoke manual macOS preference scripts or Neovim updates"
   fi
 
@@ -230,7 +213,6 @@ check_shell
 check_fish
 check_json
 check_copilot_config_ini
-check_rex_plist
 check_invariants
 test_bazel_cleanup
 test_review_and_wt_cli
