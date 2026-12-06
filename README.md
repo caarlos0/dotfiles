@@ -71,3 +71,7 @@ plugins or installs parsers.
 
 Inside Neovim, these operations are also available separately:
 `:lua vim.pack.update()`, `:TSInstallConfigured`, and `:TSUpdate`.
+
+Run `task vorssaint` after you change Vorssaint settings, then commit
+`vorssaint/settings.plist`. `./setup` links it to
+`~/.config/vorssaint/settings.plist`, and Vorssaint loads it at each launch.

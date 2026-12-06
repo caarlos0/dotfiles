@@ -48,6 +48,11 @@ tasks:
         assert(require("nvim-treesitter").update(nil, { summary = true }):wait(), "Tree-sitter parser update failed")
         LUA
 
+  vorssaint:
+    desc: Export the current Vorssaint settings to vorssaint/settings.plist
+    cmds:
+      - /Applications/Vorssaint.app/Contents/MacOS/Vorssaint --export-settings "$PWD/vorssaint/settings.plist"
+
   update:
     desc: Update everything and commit the changes (on main)
     cmds:
