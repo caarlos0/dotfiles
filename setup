@@ -17,13 +17,6 @@ link() {
   fi
 }
 
-unlink_managed() {
-  if [ -L "$2" ] && [ "$(readlink "$2")" = "$1" ]; then
-    rm "$2"
-    success "Removed retired link $2"
-  fi
-}
-
 info "Setting caarlos0/dotfiles up"
 
 host="$(hostname -s)"
@@ -31,9 +24,6 @@ info "Setting up for $host"
 
 # bins
 link "$PWD"/bin ~/.bin
-
-unlink_managed "$PWD"/tmux/tmux.conf ~/.config/tmux/tmux.conf
-unlink_managed "$PWD"/skills/tmux ~/.copilot/skills/tmux
 
 # shell
 link "$PWD"/fish/functions ~/.config/fish/functions
@@ -49,10 +39,7 @@ if [[ $OSTYPE == 'darwin'* ]] && [ -f ~/.ssh/id_ed25519 ]; then
 fi
 
 # terminal
-unlink_managed "$PWD"/ghostty/config ~/.config/ghostty/config
-unlink_managed "$PWD"/rio ~/.config/rio
 link "$PWD"/rex/themes ~/.config/rex/themes
-unlink_managed "$PWD"/rex/init.lua ~/.config/rex/init.lua
 if which rex &>/dev/null; then
   info "Generating Rex Fish completions"
   mkdir -p ~/.config/fish/completions/
@@ -149,13 +136,6 @@ if which copilot &>/dev/null; then
   copilot plugin update --all >/dev/null
   success "Updated Copilot plugins"
 
-  info "Removing retired Copilot agent and skill links"
-  for kind in agents skills; do
-    for entry in ~/.copilot/"$kind"/*; do
-      unlink_managed "$PWD/$kind/$(basename "$entry")" "$entry"
-    done
-  done
-
   info "Generating Copilot Fish completions"
   mkdir -p ~/.config/fish/completions/
   copilot completion fish >~/.config/fish/completions/copilot.fish
@@ -175,14 +155,11 @@ fi
 link "$PWD"/git/config ~/.config/git/config
 link "$PWD"/git/gitignore ~/.config/git/ignore
 link "$PWD"/gh/config.yml ~/.config/gh/config.yml
-for name in gh-wait gh-wait-push gh-wait-review; do
-  unlink_managed "$PWD/gh/extensions/$name" ~/.local/share/gh/extensions/"$name"
-done
 for ext in "$PWD"/gh/extensions/*; do
   [ -x "$ext/$(basename "$ext")" ] || continue
   link "$ext" ~/.local/share/gh/extensions/"$(basename "$ext")"
-  sandbox_ro ~/.local/share/gh/extensions
 done
+sandbox_ro ~/.local/share/gh/extensions
 link "$PWD"/gh-dash/config.yml ~/.config/gh-dash/config.yml
 link "$PWD"/fd/ignore ~/.config/fd/ignore
 link "$PWD"/direnv ~/.config/direnv
