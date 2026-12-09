@@ -115,9 +115,6 @@ if which copilot &>/dev/null; then
     __copilot_config_set "$key" "$value"
   done <"$PWD"/copilot/config.ini
   sandbox_rw "$PWD"
-  if [[ $OSTYPE == 'darwin'* ]]; then
-    sandbox_rw ~/Library/"Application Support"/rex/server.sock
-  fi
   success "Copilot configuration is up to date"
 
   info "Checking Copilot plugin marketplace"
