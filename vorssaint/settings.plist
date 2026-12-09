@@ -408,7 +408,7 @@
 		<key>homebrewGroupDependencies</key>
 		<true/>
 		<key>hotkeyEnabled</key>
-		<true/>
+		<false/>
 		<key>includeBetaUpdates</key>
 		<false/>
 		<key>keepAwakeActiveIcon</key>
@@ -1107,7 +1107,7 @@
 		<key>panelNavigationEnabled</key>
 		<true/>
 		<key>panelSectionOrder</key>
-		<string>keepAwake,mixer,utilities,system,network,disk,power,brightness,fanControl,controls,toggles,wallpaper</string>
+		<string>mixer,utilities,keepAwake,system,network,disk,power,brightness,fanControl,controls,toggles,wallpaper</string>
 		<key>panelShowBrightness</key>
 		<false/>
 		<key>panelShowControls</key>
@@ -1439,7 +1439,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"opacity":0.4,"kind":"none","anchor":"bottomTrailing","text":"","size":0.3,"rotation":0,"color":"white"}</string>
+		<string>{"kind":"none","rotation":0,"color":"white","anchor":"bottomTrailing","opacity":0.4,"size":0.3,"text":""}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
@@ -1533,7 +1533,7 @@
 		<key>switcherCurrentDisplayOnly</key>
 		<false/>
 		<key>switcherCurrentSpaceOnly</key>
-		<false/>
+		<true/>
 		<key>switcherEnabled</key>
 		<true/>
 		<key>switcherIconRowMode</key>
@@ -1573,7 +1573,7 @@
 		<key>switcherWindowShortcut</key>
 		<string>command:50</string>
 		<key>switcherWindowlessApps</key>
-		<string>finder</string>
+		<string>off</string>
 		<key>systemShortcutTakeOverKeys</key>
 		<array/>
 		<key>temperatureUnit</key>
