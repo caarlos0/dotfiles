@@ -55,11 +55,29 @@ __copilot_config_set() {
   if ! which copilot &>/dev/null; then
     return
   fi
-  if grep -Fxq -- "$1=$2" <<<"$copilot_config"; then
+  local key=$1 value=$2 path absolute
+  case "$key" in
+  sandbox.userPolicy.filesystem.readonlyPaths | sandbox.userPolicy.filesystem.readwritePaths)
+    case "$value" in
+    "$HOME"/*) value="~${value#"$HOME"}" ;;
+    esac
+    case "$value" in
+    \~/*)
+      path=${value%/}
+      absolute=$HOME${path#\~}
+      if grep -Fxq -e "$key=$path" -e "$key=$path/" \
+        -e "$key=$absolute" -e "$key=$absolute/" <<<"$copilot_config"; then
+        return
+      fi
+      ;;
+    esac
+    ;;
+  esac
+  if grep -Fxq -- "$key=$value" <<<"$copilot_config"; then
     return
   fi
-  copilot config "$@" >/dev/null
-  success "Set Copilot $1"
+  copilot config "$key" "$value" >/dev/null
+  success "Set Copilot $key"
 }
 
 sandbox_ro() {
@@ -159,7 +177,7 @@ for ext in "$PWD"/gh/extensions/*; do
   [ -x "$ext/$(basename "$ext")" ] || continue
   link "$ext" ~/.local/share/gh/extensions/"$(basename "$ext")"
 done
-sandbox_ro ~/.local/share/gh/extensions
+sandbox_ro "$HOME/.local/share/gh/extensions"
 link "$PWD"/fd/ignore ~/.config/fd/ignore
 link "$PWD"/direnv ~/.config/direnv
 link "$PWD"/prowl ~/.config/prowl
