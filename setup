@@ -160,12 +160,10 @@ for ext in "$PWD"/gh/extensions/*; do
   link "$ext" ~/.local/share/gh/extensions/"$(basename "$ext")"
 done
 sandbox_ro ~/.local/share/gh/extensions
-link "$PWD"/gh-dash/config.yml ~/.config/gh-dash/config.yml
 link "$PWD"/fd/ignore ~/.config/fd/ignore
 link "$PWD"/direnv ~/.config/direnv
 link "$PWD"/prowl ~/.config/prowl
 link "$PWD"/vorssaint/settings.plist ~/.config/vorssaint/settings.plist
-link "$PWD"/copilot/copilot-instructions.md ~/.copilot/copilot-instructions.md
 link "$PWD"/copilot/lsp-config.json ~/.copilot/lsp-config.json
 link "$PWD"/copilot/mcp-config.json ~/.copilot/mcp-config.json
 for hook in "$PWD"/copilot/hooks/*.json; do
