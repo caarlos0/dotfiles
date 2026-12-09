@@ -175,6 +175,9 @@ fi
 link "$PWD"/git/config ~/.config/git/config
 link "$PWD"/git/gitignore ~/.config/git/ignore
 link "$PWD"/gh/config.yml ~/.config/gh/config.yml
+for name in gh-wait gh-wait-push gh-wait-review; do
+  unlink_managed "$PWD/gh/extensions/$name" ~/.local/share/gh/extensions/"$name"
+done
 for ext in "$PWD"/gh/extensions/*; do
   [ -x "$ext/$(basename "$ext")" ] || continue
   link "$ext" ~/.local/share/gh/extensions/"$(basename "$ext")"
