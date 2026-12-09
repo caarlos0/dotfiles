@@ -36,7 +36,7 @@ in `setup`.
 
 Copilot agents and skills live in
 [caarlos0/copilot](https://github.com/caarlos0/copilot). Setup installs and
-updates the coding, security, fitness, terminals, coordination, and home plugins
+updates the coding, security, terminals, coordination, and home plugins
 from its marketplace, then removes only old agent/skill symlinks that point into
 this dotfiles checkout. Other links, files, and directories are left alone.
 Copilot settings and personal instructions stay here.
