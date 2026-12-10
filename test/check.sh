@@ -209,6 +209,41 @@ test_review_and_wt_cli() {
   pass "bin/review and bin/wt CLI tests"
 }
 
+test_factory() {
+  tmp=$(mktemp -d "$TMPDIR/dotfiles-factory.XXXXXX")
+  trap 'rm -rf "$tmp"' EXIT
+
+  cat > "$tmp/copilot" <<'EOF'
+#!/bin/sh
+if [ "$1" = sessions ]; then
+  [ "$*" = "sessions list --json --cwd $PWD --limit 100" ] || exit 2
+  printf '%s\n' "$FACTORY_SESSIONS"
+  exit "${FACTORY_LIST_STATUS:-0}"
+fi
+printf '%s\n' "$@"
+EOF
+  chmod +x "$tmp/copilot"
+
+  expected=$(printf '%s\n' --agent factory:general --name factory --no-sandbox --model gemini-4-neon --yolo)
+  out=$(PATH="$tmp:$PATH" FACTORY_SESSIONS='{"sessions":[]}' ./bin/factory)
+  [ "$out" = "$expected" ] || fail "factory empty session list: $out"
+  out=$(PATH="$tmp:$PATH" FACTORY_SESSIONS='{"sessions":[{"name":"other","resumeId":"other-id"}]}' ./bin/factory)
+  [ "$out" = "$expected" ] || fail "factory new session: $out"
+
+  expected=$(printf '%s\n' --agent factory:general --resume newest-id --no-sandbox --model gemini-4-neon --yolo)
+  out=$(PATH="$tmp:$PATH" FACTORY_SESSIONS='{"sessions":[{"name":"other","resumeId":"other-id"},{"name":"factory","resumeId":"newest-id"},{"name":"factory","resumeId":"older-id"}]}' ./bin/factory)
+  [ "$out" = "$expected" ] || fail "factory resume session: $out"
+
+  if PATH="$tmp:$PATH" FACTORY_SESSIONS='{"sessions":[]}' FACTORY_LIST_STATUS=1 ./bin/factory > "$tmp/out" 2> "$tmp/err"; then
+    fail "factory should fail when session listing fails"
+  fi
+  [ ! -s "$tmp/out" ] || fail "factory launched after session listing failed"
+
+  rm -rf "$tmp"
+  trap - EXIT
+  pass "bin/factory session selection"
+}
+
 check_shell
 check_fish
 check_json
@@ -216,3 +251,4 @@ check_copilot_config_ini
 check_invariants
 test_bazel_cleanup
 test_review_and_wt_cli
+test_factory

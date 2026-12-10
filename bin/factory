@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+sessions=$(copilot sessions list --json --cwd "$PWD" --limit 100)
+session_id=$(printf '%s\n' "$sessions" | jq -r '[.sessions[] | select(.name == "factory")][0].resumeId // empty')
+
+set -- --name factory
+if [ -n "$session_id" ]; then
+  set -- --resume "$session_id"
+fi
+
+exec copilot --agent factory:general "$@" --no-sandbox --model gemini-4-neon --yolo
