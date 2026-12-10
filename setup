@@ -73,7 +73,6 @@ sandbox_rw() {
 # copilot
 if which copilot &>/dev/null; then
   info "Setting up Copilot CLI"
-  mkdir -p ~/.local/state/copilot-coordinator ~/.local/state/copilot-factory
   chmod 700 ~/.local/state/copilot-coordinator ~/.local/state/copilot-factory
   copilot_config=$(copilot config --list)
 
@@ -123,7 +122,7 @@ if which copilot &>/dev/null; then
     copilot plugin marketplace add caarlos0/copilot >/dev/null
   fi
   copilot_plugins=$(copilot plugin list --json)
-  for plugin in coding security terminals coordination factory home database; do
+  for plugin in coding security terminals factory home database; do
     if ! jq -e --arg name "$plugin" 'any(.[]; .name == $name and .marketplace == "caarlos0")' <<<"$copilot_plugins" >/dev/null; then
       copilot plugin install "$plugin@caarlos0" >/dev/null
     elif ! jq -e --arg name "$plugin" 'any(.[]; .name == $name and .marketplace == "caarlos0" and .enabled)' <<<"$copilot_plugins" >/dev/null; then
