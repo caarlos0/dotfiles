@@ -73,6 +73,7 @@ sandbox_rw() {
 # copilot
 if which copilot &>/dev/null; then
   info "Setting up Copilot CLI"
+  mkdir -p ~/.local/state/copilot-coordinator ~/.local/state/copilot-factory
   chmod 700 ~/.local/state/copilot-coordinator ~/.local/state/copilot-factory
   copilot_config=$(copilot config --list)
 
